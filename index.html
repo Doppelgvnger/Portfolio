@@ -60,12 +60,15 @@
   .watch .cover { aspect-ratio: 16 / 9; background: #000; }
   .listen .cover { aspect-ratio: 1; }
   .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale .5s cubic-bezier(.2,.8,.2,1); }
-  .cover .pl { position: absolute; right: 12px; top: 12px; box-shadow: 0 0 0 1.5px var(--ink); width: 44px; height: 44px; border-radius: 50%; background: var(--lime); color: var(--ink); display: grid; place-items: center; transition: transform .3s cubic-bezier(.2,.8,.2,1), background .2s, color .2s; }
-  .cover .pl svg { width: 16px; height: 16px; margin-left: 3px; }
-  @media (hover: hover) { .cover:hover img { scale: 1.03; } .cover:hover .pl { transform: scale(1.08); } }
-  .cover:active .pl { transform: scale(.94); }
+  .cover .pl { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; display: block; transition: transform 200ms cubic-bezier(.23,1,.32,1); }
+  .cover .pl svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .cover .pl circle { fill: var(--lime); stroke: var(--ink); stroke-width: 2; transition: fill .2s; }
+  .cover .pl path { fill: var(--ink); transition: fill .2s; }
+  @media (hover: hover) { .cover:hover img { scale: 1.03; } .cover:hover .pl { transform: scale(1.06); } }
+  .cover:active .pl { transform: scale(.94); transition-duration: 120ms; }
   .item.open .cover { outline: 3px solid var(--ink); outline-offset: 4px; }
-  .item.open .pl { background: var(--ink); color: var(--lime); }
+  .item.open .pl circle { fill: var(--ink); }
+  .item.open .pl path { fill: var(--lime); }
   .meta { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; border-top: 1px solid var(--rule); padding-top: 12px; }
   .meta b { font-weight: 600; font-size: 19px; letter-spacing: -.02em; line-height: 1.2; }
   .meta span { color: var(--dim); font-size: 15px; grid-column: 1; }
@@ -78,7 +81,7 @@
   .panel-head button { border: 1px solid var(--ink); background: none; border-radius: 999px; padding: 6px 16px; font: 500 15px var(--font); color: var(--ink); cursor: pointer; transition: background .2s; }
   @media (hover: hover) { .panel-head button:hover { background: var(--lime); } }
   .panel-head button:active { transform: scale(.97); }
-  .panel video { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; background: #000; display: block; }
+  .panel video { width: 100%; max-width: 1200px; aspect-ratio: 16 / 9; background: #000; display: block; }
   /* phone: a video plays in place of its own cover */
   .cover[hidden] { display: none; }
   .inplace { aspect-ratio: 16 / 9; background: #000; outline: 3px solid var(--ink); outline-offset: 4px; }
@@ -134,19 +137,19 @@
     <div class="head"><h2>Watch</h2><span>Scores to picture</span></div>
     <div class="shelf watch">
       <div class="item" data-video="media/hollow-knight.mp4">
-        <button class="cover" type="button" aria-label="Play Hollow Knight, rescored"><img src="media/hollow-knight.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Play Hollow Knight, rescored"><img src="media/hollow-knight.jpg" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>Hollow Knight, rescored</b><span>Game, 4:04</span><i>Open</i></div>
       </div>
       <div class="item" data-video="media/i-am-legend.mp4">
-        <button class="cover" type="button" aria-label="Play I Am Legend, rescored"><img src="media/i-am-legend.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Play I Am Legend, rescored"><img src="media/i-am-legend.jpg" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>I Am Legend, rescored</b><span>Film, 5:25</span><i>Open</i></div>
       </div>
       <div class="item" data-video="media/naruto.mp4">
-        <button class="cover" type="button" aria-label="Play Naruto, rescored"><img src="media/naruto.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Play Naruto, rescored"><img src="media/naruto.jpg" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>Naruto, rescored</b><span>Anime, 2:38</span><i>Open</i></div>
       </div>
       <div class="item" data-video="media/titanic.mp4">
-        <button class="cover" type="button" aria-label="Play Titanic, rescored"><img src="media/titanic.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Play Titanic, rescored"><img src="media/titanic.jpg" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>Titanic, rescored</b><span>Film, 2:00</span><i>Open</i></div>
       </div>
     </div>
@@ -157,12 +160,12 @@
     <div class="sub"><h3>[untitled]</h3></div>
     <div class="shelf listen">
       <div class="item">
-        <button class="cover" type="button" aria-label="Show Video game composition tracks"><img src="media/game-composition.png" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Show Video game composition tracks"><img src="media/game-composition.png" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>Video game composition</b><span>4 cues, 7:37</span><i>Open</i></div>
         <template><ol><li>Futuristic Spy RPG</li><li>Atmospheric Writing</li><li>Hollow Knight</li><li>Mario Kart esque</li></ol><a class="out" href="https://untitled.stream/library/project/ksCJpeWAz5N4PvhemXcWQ">Listen on [untitled] ↗</a></template>
       </div>
       <div class="item">
-        <button class="cover" type="button" aria-label="Show Song drafts tracks"><img src="media/song-drafts.png" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Show Song drafts tracks"><img src="media/song-drafts.png" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>Song drafts</b><span>4 tracks</span><i>Open</i></div>
         <template><ol><li>Seconds to years</li><li>Grain of salt (hook)</li><li>stay away (hook)</li><li>i got whatchu need</li></ol><a class="out" href="https://untitled.stream/library/project/p7yFQLYCwgA8h3GDnnAgt">Listen on [untitled] ↗</a></template>
       </div>
@@ -170,23 +173,23 @@
     <div class="sub"><h3>SoundCloud</h3><a href="https://soundcloud.com/user-92127214">Profile ↗</a></div>
     <div class="shelf listen">
       <div class="item" data-sc="https://soundcloud.com/user-92127214/idnafinacl">
-        <button class="cover" type="button" aria-label="Play IDNAFINACL"><img src="https://i1.sndcdn.com/artworks-WRTGwhzAktrv0yMr-bUtXSw-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Play IDNAFINACL"><img src="https://i1.sndcdn.com/artworks-WRTGwhzAktrv0yMr-bUtXSw-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>IDNAFINACL</b><span>Single</span><i>Open</i></div>
       </div>
       <div class="item" data-sc="https://soundcloud.com/user-92127214/bassline-if">
-        <button class="cover" type="button" aria-label="Play bassline if"><img src="https://i1.sndcdn.com/artworks-Vyv8ySMzpmkos0Ru-utGJrA-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Play bassline if"><img src="https://i1.sndcdn.com/artworks-Vyv8ySMzpmkos0Ru-utGJrA-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>bassline if</b><span>Single</span><i>Open</i></div>
       </div>
       <div class="item" data-sc="https://soundcloud.com/user-92127214/sets/106a">
-        <button class="cover" type="button" aria-label="Play 1:06"><img src="https://i1.sndcdn.com/artworks-F6JBtzwlB0seVo7b-a93JWg-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Play 1:06"><img src="https://i1.sndcdn.com/artworks-F6JBtzwlB0seVo7b-a93JWg-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>1:06</b><span>5 tracks</span><i>Open</i></div>
       </div>
       <div class="item" data-sc="https://soundcloud.com/user-92127214/sets/some-rap-beats">
-        <button class="cover" type="button" aria-label="Play some rap beats"><img src="https://i1.sndcdn.com/artworks-yephvpHD3Hp1Lffu-DjT3pw-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Play some rap beats"><img src="https://i1.sndcdn.com/artworks-yephvpHD3Hp1Lffu-DjT3pw-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>some rap beats</b><span>7 tracks</span><i>Open</i></div>
       </div>
       <div class="item" data-sc="https://soundcloud.com/user-92127214/ew-1">
-        <button class="cover" type="button" aria-label="Play Ew"><img src="https://i1.sndcdn.com/artworks-CHznMIvIkWz6TC7Q-CdAQPQ-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <button class="cover" type="button" aria-label="Play Ew"><img src="https://i1.sndcdn.com/artworks-CHznMIvIkWz6TC7Q-CdAQPQ-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>Ew</b><span>Single</span><i>Open</i></div>
       </div>
     </div>
