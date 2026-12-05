@@ -5,15 +5,17 @@ Alexander's portfolio site for sashaabra.com (replaces the Canva site). One stat
 python -m http.server 7895 (in this folder), open http://localhost:7895/
 
 ## Layout
-- index.html: the site. Name as landscape, then Watch (4 videos) and Listen (SoundCloud and [untitled] stacked, each under a small heading): even rows of covers; the clicked one opens a panel under its own row.
+- index.html: the site. Name as landscape, then Watch (4 videos, 960px player) and Listen ([untitled] then SoundCloud, stacked under small headings, 6 covers per row / 3 on phones): the clicked cover opens a panel under its own row; on phones a video plays in place of its cover. Play buttons sit top-right with a thin outline.
+- media/game-composition.png, media/song-drafts.png: the user's own [untitled] covers (originals in JobSearch\Portfolio; untitled.stream's own image links are signed and expire, so always copy covers in).
 - media/: web versions of the videos (720p, under 100 MB each) + poster jpgs. Made by tools/encode.ps1 from the originals in H:\Claude Code\Projects\JobSearch\Portfolio\Videos (never edit those). Posters were picked by hand (HK 1:10, Naruto 1:10, I Am Legend 0:15, Titanic 0:15).
 - drafts/, keep/ (old design rounds) and .claude/ are gitignored, so they never go public.
 
 ## Content rules (user, 2026-12-05)
 - Work only: no job history, bio or trivia. Every video equal, none featured.
 - untitled.stream projects stay as links out (it blocks iframes, and curl gets a 403; read it in the browser pane).
-- SoundCloud user-92127214 (name ALLIEZANNAH) sets 106a and some-rap-beats, track ew-1, embedded via w.soundcloud.com/player.
+- SoundCloud user-92127214 (name ALLIEZANNAH), newest first: idnafinacl, bassline-if, sets/106a, sets/some-rap-beats, ew-1; embedded via w.soundcloud.com/player.
 - No em dashes. Test players muted: the user hears the browser pane.
+- Before pushing any visible change: send screenshot previews (headless Edge; min width ~500px) and push only after the user OKs.
 
 ## Domain
 sashaabra.com: bought in Canva (registrar Tucows, US$18.99/yr, auto-renews 2027-11-17). Live on GitHub Pages since 2026-12-05: Canva site disconnected, Canva DNS has A @ 185.199.108-111.153 and CNAME www -> doppelgvnger.github.io; repo has a CNAME file; HTTPS enforced (GitHub renews the certificate itself). Don't switch "Connected to Canva" back on: it would take the domain back to the Canva site.
