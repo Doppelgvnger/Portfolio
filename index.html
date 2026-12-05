@@ -77,7 +77,11 @@
   .panel-head button { border: 1px solid var(--ink); background: none; border-radius: 999px; padding: 6px 16px; font: 500 15px var(--font); color: var(--ink); cursor: pointer; transition: background .2s; }
   @media (hover: hover) { .panel-head button:hover { background: var(--lime); } }
   .panel-head button:active { transform: scale(.97); }
-  .panel video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+  .panel video { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; background: #000; display: block; }
+  /* phone: a video plays in place of its own cover */
+  .cover[hidden] { display: none; }
+  .inplace { aspect-ratio: 16 / 9; background: #000; outline: 3px solid var(--ink); outline-offset: 4px; }
+  .inplace video { width: 100%; height: 100%; display: block; }
   .panel iframe { width: 100%; border: 0; display: block; }
   .panel ol { list-style: none; counter-reset: n; }
   .panel li { counter-increment: n; display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-top: 1px solid var(--rule); font-size: clamp(19px, 1.8vw, 24px); font-weight: 500; letter-spacing: -.02em; }
@@ -145,9 +149,17 @@
   </section>
 
   <section class="block" id="listen">
-    <div class="head"><h2>Listen</h2><span>5 releases</span></div>
+    <div class="head"><h2>Listen</h2><span>7 releases</span></div>
     <div class="sub"><h3>SoundCloud</h3><a href="https://soundcloud.com/user-92127214">Profile ↗</a></div>
     <div class="shelf listen">
+      <div class="item" data-sc="https://soundcloud.com/user-92127214/idnafinacl">
+        <button class="cover" type="button" aria-label="Play IDNAFINACL"><img src="https://i1.sndcdn.com/artworks-WRTGwhzAktrv0yMr-bUtXSw-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <div class="meta"><b>IDNAFINACL</b><span>Single</span><i>Open</i></div>
+      </div>
+      <div class="item" data-sc="https://soundcloud.com/user-92127214/bassline-if">
+        <button class="cover" type="button" aria-label="Play bassline if"><img src="https://i1.sndcdn.com/artworks-Vyv8ySMzpmkos0Ru-utGJrA-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
+        <div class="meta"><b>bassline if</b><span>Single</span><i>Open</i></div>
+      </div>
       <div class="item" data-sc="https://soundcloud.com/user-92127214/sets/106a">
         <button class="cover" type="button" aria-label="Play 1:06"><img src="https://i1.sndcdn.com/artworks-F6JBtzwlB0seVo7b-a93JWg-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
         <div class="meta"><b>1:06</b><span>5 tracks</span><i>Open</i></div>
@@ -170,8 +182,8 @@
       </div>
       <div class="item">
         <button class="cover" type="button" aria-label="Show Song drafts tracks"><img src="https://untitled.stream/assets/gradient-9-CQa3fbJc.png" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
-        <div class="meta"><b>Song drafts</b><span>3 hooks, 4:55</span><i>Open</i></div>
-        <template><ol><li>Grain of salt (hook)</li><li>stay away (hook)</li><li>i got whatchu need</li></ol><a class="out" href="https://untitled.stream/library/project/p7yFQLYCwgA8h3GDnnAgt">Listen on [untitled] ↗</a></template>
+        <div class="meta"><b>Song drafts</b><span>4 tracks</span><i>Open</i></div>
+        <template><ol><li>Seconds to years</li><li>Grain of salt (hook)</li><li>stay away (hook)</li><li>i got whatchu need</li></ol><a class="out" href="https://untitled.stream/library/project/p7yFQLYCwgA8h3GDnnAgt">Listen on [untitled] ↗</a></template>
       </div>
     </div>
   </section>
@@ -192,9 +204,12 @@
 
   const shut = () => {
     document.querySelectorAll('.item.open').forEach(i => i.classList.remove('open'));
+    document.querySelectorAll('.inplace').forEach(p => p.remove());
+    document.querySelectorAll('.cover[hidden]').forEach(c => c.hidden = false);
     body.innerHTML = '';
     panel.remove();
   };
+  const phone = matchMedia('(max-width: 820px)');
   panel.querySelector('button').onclick = shut;
 
   document.querySelectorAll('.shelf').forEach(shelf => {
@@ -204,6 +219,19 @@
         if (it.classList.contains('open')) return shut();
         shut();
         it.classList.add('open');
+
+        // on phones a video plays right where its cover was
+        if (it.dataset.video && phone.matches) {
+          const box = document.createElement('div');
+          box.className = 'inplace';
+          box.innerHTML = `<video src="${it.dataset.video}" poster="${it.querySelector('img').getAttribute('src')}" controls playsinline preload="metadata"></video>`;
+          const cover = it.querySelector('.cover');
+          cover.hidden = true;
+          cover.after(box);
+          box.querySelector('video').play().catch(() => {});
+          return;
+        }
+
         panel.querySelector('h3').textContent = it.querySelector('.meta b').textContent;
 
         if (it.dataset.video) {
