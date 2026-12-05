@@ -90,6 +90,9 @@
   .panel ol { list-style: none; counter-reset: n; }
   .panel li { counter-increment: n; display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-top: 1px solid var(--rule); font-size: clamp(19px, 1.8vw, 24px); font-weight: 500; letter-spacing: -.02em; }
   .panel li::before { content: counter(n); color: var(--dim); font-size: 15px; font-weight: 400; }
+  .panel li a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: inherit; text-decoration: none; }
+  .panel li a span { color: var(--dim); font-size: .8em; transition: transform .2s cubic-bezier(.23,1,.32,1), color .2s; }
+  @media (hover: hover) { .panel li a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; } .panel li a:hover span { color: var(--ink); transform: translate(2px, -2px); } }
   .panel .out { display: inline-block; margin-top: 18px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 500; padding: 10px 18px; border-radius: 999px; transition: background .2s, color .2s; }
   @media (hover: hover) { .panel .out:hover { background: var(--lime); color: var(--ink); } }
 
@@ -115,6 +118,8 @@
     .listen .meta b { font-size: 15px; }
     .listen .meta span { font-size: 13px; }
     .listen .cover .pl { width: 34px; height: 34px; right: 8px; top: 8px; }
+    .item.open .cover { outline-offset: -3px; }
+    .item.open .meta i { display: none; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -162,12 +167,12 @@
       <div class="item">
         <button class="cover" type="button" aria-label="Show Video game composition tracks"><img src="media/game-composition.png" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>Video game composition</b><span>4 cues, 7:37</span><i>Open</i></div>
-        <template><ol><li>Futuristic Spy RPG</li><li>Atmospheric Writing</li><li>Hollow Knight</li><li>Mario Kart esque</li></ol><a class="out" href="https://untitled.stream/library/project/ksCJpeWAz5N4PvhemXcWQ">Listen on [untitled] ↗</a></template>
+        <template><ol><li><a href="https://untitled.stream/library/project/ksCJpeWAz5N4PvhemXcWQ" target="_blank" rel="noopener">Futuristic Spy RPG<span aria-hidden="true">↗</span></a></li><li><a href="https://untitled.stream/library/project/ksCJpeWAz5N4PvhemXcWQ" target="_blank" rel="noopener">Atmospheric Writing<span aria-hidden="true">↗</span></a></li><li><a href="https://untitled.stream/library/project/ksCJpeWAz5N4PvhemXcWQ" target="_blank" rel="noopener">Hollow Knight<span aria-hidden="true">↗</span></a></li><li><a href="https://untitled.stream/library/project/ksCJpeWAz5N4PvhemXcWQ" target="_blank" rel="noopener">Mario Kart esque<span aria-hidden="true">↗</span></a></li></ol><a class="out" href="https://untitled.stream/library/project/ksCJpeWAz5N4PvhemXcWQ">Listen on [untitled] ↗</a></template>
       </div>
       <div class="item">
         <button class="cover" type="button" aria-label="Show Song drafts tracks"><img src="media/song-drafts.png" alt=""><span class="pl"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><path d="M17 13.5 L32 22 L17 30.5 Z" /></svg></span></button>
         <div class="meta"><b>Song drafts</b><span>4 tracks</span><i>Open</i></div>
-        <template><ol><li>Seconds to years</li><li>Grain of salt (hook)</li><li>stay away (hook)</li><li>i got whatchu need</li></ol><a class="out" href="https://untitled.stream/library/project/p7yFQLYCwgA8h3GDnnAgt">Listen on [untitled] ↗</a></template>
+        <template><ol><li><a href="https://untitled.stream/library/project/p7yFQLYCwgA8h3GDnnAgt" target="_blank" rel="noopener">Seconds to years<span aria-hidden="true">↗</span></a></li><li><a href="https://untitled.stream/library/project/p7yFQLYCwgA8h3GDnnAgt" target="_blank" rel="noopener">Grain of salt (hook)<span aria-hidden="true">↗</span></a></li><li><a href="https://untitled.stream/library/project/p7yFQLYCwgA8h3GDnnAgt" target="_blank" rel="noopener">stay away (hook)<span aria-hidden="true">↗</span></a></li><li><a href="https://untitled.stream/library/project/p7yFQLYCwgA8h3GDnnAgt" target="_blank" rel="noopener">i got whatchu need<span aria-hidden="true">↗</span></a></li></ol><a class="out" href="https://untitled.stream/library/project/p7yFQLYCwgA8h3GDnnAgt">Listen on [untitled] ↗</a></template>
       </div>
     </div>
     <div class="sub"><h3>SoundCloud</h3><a href="https://soundcloud.com/user-92127214">Profile ↗</a></div>
