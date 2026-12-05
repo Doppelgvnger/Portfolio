@@ -16,4 +16,4 @@ python -m http.server 7895 (in this folder), open http://localhost:7895/
 - No em dashes. Test players muted: the user hears the browser pane.
 
 ## Domain
-sashaabra.com: bought in Canva (registrar Tucows), renews 2027-11-17. Plan: keep it at Canva, disconnect the Canva site, point DNS to GitHub Pages (A: 185.199.108-111.153, CNAME www -> doppelgvnger.github.io).
+sashaabra.com: bought in Canva (registrar Tucows, US$18.99/yr, auto-renews 2027-11-17). Live on GitHub Pages since 2026-12-05: Canva site disconnected, Canva DNS has A @ 185.199.108-111.153 and CNAME www -> doppelgvnger.github.io; repo has a CNAME file; HTTPS enforced (GitHub renews the certificate itself). Don't switch "Connected to Canva" back on: it would take the domain back to the Canva site.
