@@ -34,8 +34,14 @@
   .hero { min-height: calc(100svh - 63px); display: grid; grid-template-rows: auto 1fr auto; padding: 20px var(--gut) 0; }
   .hero .intro { display: flex; justify-content: space-between; gap: var(--gut); font-size: 16px; line-height: 1.35; }
   .hero .intro p:last-child { text-align: right; color: var(--dim); }
-  .hero h1 { grid-row: 3; font-weight: 600; font-size: 10.9vw; line-height: .8; letter-spacing: -.06em; white-space: nowrap; margin: 0 -.04em -.06em; }
+  .hero h1 { grid-row: 3; font-weight: 600; font-size: 10.9vw; line-height: .8; letter-spacing: -.06em; white-space: nowrap; margin: 0 -.04em; padding-bottom: clamp(14px, 1.6vw, 26px); }
   .hero h1 span { display: inline-block; }
+
+  /* short bio band under the name */
+  .about { background: var(--ink); color: var(--paper); padding: clamp(48px, 7vw, 100px) var(--gut); }
+  .about p { font-size: clamp(24px, 3.1vw, 46px); line-height: 1.12; letter-spacing: -.03em; font-weight: 500; max-width: 26ch; }
+  .about p span { color: #8a8a84; }
+  .about ::selection { background: var(--lime); color: var(--ink); }
 
   /* section head */
   section.block { padding: var(--space) var(--gut) 0; }
@@ -136,6 +142,10 @@
       <p>New York</p>
     </div>
     <h1><span>Alexander</span> <span>Abramyan</span></h1>
+  </section>
+
+  <section class="about" aria-label="About">
+    <p>I write and produce music for games and film, make beats, write songs. Play bass in a band called ZEKIIZO. <span>Based in New York.</span></p>
   </section>
 
   <section class="block" id="watch">

@@ -11,7 +11,7 @@ python -m http.server 7895 (in this folder), open http://localhost:7895/
 - drafts/, keep/ (old design rounds) and .claude/ are gitignored, so they never go public.
 
 ## Content rules (user, 2026-12-05)
-- Work only: no job history, bio or trivia. Every video equal, none featured.
+- Work first: no job history or trivia. One short bio in a black band under the name, in the user's own words (2026-12-05). Every video equal, none featured.
 - untitled.stream projects stay as links out (it blocks iframes, and curl gets a 403; read it in the browser pane).
 - SoundCloud user-92127214 (name ALLIEZANNAH), site order (user, 2026-12-05): idnafinacl, bassline-if, sets/some-rap-beats, ew-1, sets/106a. No release count on the Listen heading; embedded via w.soundcloud.com/player.
 - No em dashes. Test players muted: the user hears the browser pane.
