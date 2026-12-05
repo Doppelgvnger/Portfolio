@@ -46,7 +46,17 @@
   /* shelves: an even grid of covers; the chosen one opens full width under its own row */
   .shelf { display: grid; gap: 24px var(--gut); }
   .shelf.watch { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .shelf.listen { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shelf.listen { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .shelf[hidden] { display: none; }
+
+  /* sub-tabs inside Listen */
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+  .tabs button { border: 1px solid var(--ink); background: none; color: var(--ink); border-radius: 999px; padding: 8px 18px; font: 500 16px var(--font); cursor: pointer; display: inline-flex; gap: 8px; align-items: baseline; transition: background .2s, color .2s; }
+  .tabs button small { font-size: 14px; color: var(--dim); transition: color .2s; }
+  .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .tabs button[aria-selected="true"] small { color: #a9a9a3; }
+  @media (hover: hover) { .tabs button[aria-selected="false"]:hover { background: var(--lime); } }
+  .tabs button:active { transform: scale(.97); }
   .item { display: grid; gap: 14px; align-content: start; }
   .cover { position: relative; display: block; width: 100%; border: 0; padding: 0; background: #e2e2dd; cursor: pointer; overflow: hidden; }
   .watch .cover { aspect-ratio: 16 / 9; background: #000; }
@@ -139,7 +149,11 @@
 
   <section class="block" id="listen">
     <div class="head"><h2>Listen</h2><span>5 releases</span></div>
-    <div class="shelf listen">
+    <div class="tabs" role="tablist" aria-label="Listen on">
+      <button type="button" role="tab" id="tab-sc" aria-controls="shelf-sc" aria-selected="true">SoundCloud <small>3</small></button>
+      <button type="button" role="tab" id="tab-un" aria-controls="shelf-un" aria-selected="false" tabindex="-1">[untitled] <small>2</small></button>
+    </div>
+    <div class="shelf listen" id="shelf-sc" role="tabpanel" aria-labelledby="tab-sc">
       <div class="item" data-sc="https://soundcloud.com/user-92127214/sets/106a">
         <button class="cover" type="button" aria-label="Play 1:06"><img src="https://i1.sndcdn.com/artworks-F6JBtzwlB0seVo7b-a93JWg-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
         <div class="meta"><b>1:06</b><span>5 tracks</span><i>Open</i></div>
@@ -152,6 +166,8 @@
         <button class="cover" type="button" aria-label="Play Ew"><img src="https://i1.sndcdn.com/artworks-CHznMIvIkWz6TC7Q-CdAQPQ-t500x500.jpg" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
         <div class="meta"><b>Ew</b><span>Single</span><i>Open</i></div>
       </div>
+    </div>
+    <div class="shelf listen" id="shelf-un" role="tabpanel" aria-labelledby="tab-un" hidden>
       <div class="item">
         <button class="cover" type="button" aria-label="Show Video game composition tracks"><img src="https://untitled.stream/assets/gradient-8-DGD6tXWp.png" alt=""><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3l15 9-15 9z"/></svg></span></button>
         <div class="meta"><b>Video game composition</b><span>4 cues, 7:37</span><i>Open</i></div>
@@ -185,6 +201,26 @@
     panel.remove();
   };
   panel.querySelector('button').onclick = shut;
+
+  // Listen sub-tabs: SoundCloud / [untitled]; switching closes whatever is open
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const pick = t => {
+    shut();
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(t);
+    t.onkeydown = e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      pick(n); n.focus();
+    };
+  });
 
   document.querySelectorAll('.shelf').forEach(shelf => {
     const items = [...shelf.querySelectorAll('.item')];

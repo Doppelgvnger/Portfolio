@@ -5,7 +5,7 @@ Alexander's portfolio site for sashaabra.com (replaces the Canva site). One stat
 python -m http.server 7895 (in this folder), open http://localhost:7895/
 
 ## Layout
-- index.html: the site. Name as landscape, then Watch (4 videos) and Listen (5 releases): even rows of covers; the clicked one opens a panel under its own row.
+- index.html: the site. Name as landscape, then Watch (4 videos) and Listen (sub-tabs SoundCloud / [untitled]): even rows of covers; the clicked one opens a panel under its own row.
 - media/: web versions of the videos (720p, under 100 MB each) + poster jpgs. Made by tools/encode.ps1 from the originals in H:\Claude Code\Projects\JobSearch\Portfolio\Videos (never edit those). Posters were picked by hand (HK 1:10, Naruto 1:10, I Am Legend 0:15, Titanic 0:15).
 - drafts/, keep/ (old design rounds) and .claude/ are gitignored, so they never go public.
 
