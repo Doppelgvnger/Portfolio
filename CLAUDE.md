@@ -8,6 +8,7 @@ python -m http.server 7895 (in this folder), open http://localhost:7895/
 - index.html: the site. Name as landscape, then Watch (4 videos, 1200px player) and Listen ([untitled] then SoundCloud, stacked under small headings, 6 covers per row / 3 on phones): the clicked cover opens a panel under its own row; on phones a video plays in place of its cover. Play buttons sit top-right: one SVG (circle r21 + 2px ring + triangle centred on 22,22) so it scales as one piece; no will-change (it blurs the hover state).
 - media/game-composition.png, media/song-drafts.png: the user's own [untitled] covers (originals in JobSearch\Portfolio; untitled.stream's own image links are signed and expire, so always copy covers in).
 - media/: web versions of the videos (720p, under 100 MB each) + poster jpgs. Made by tools/encode.ps1 from the originals in H:\Claude Code\Projects\JobSearch\Portfolio\Videos (never edit those). Posters were picked by hand (HK 1:10, Naruto 1:10, I Am Legend 0:15, Titanic 0:15).
+- Share preview: media/og.png (1200x630, name on light ground) + og:/twitter: tags in index.html; tab logo = lowercase "s" black on lime: favicon.ico, favicon-32/16.png, apple-touch-icon.png. Sources to re-render: drafts/brand/ (og-a.html, icon.html?k=s). iMessage caches link previews, so old shares may keep the old picture.
 - drafts/, keep/ (old design rounds) and .claude/ are gitignored, so they never go public.
 
 ## Content rules (user, 2026-12-05)
